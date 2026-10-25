@@ -1,0 +1,119 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+@import 'shadcn/tailwind.css';
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --font-sans: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --color-gold: var(--gold);
+  --color-gold-foreground: var(--gold-foreground);
+  --color-risk-critical: var(--risk-critical);
+  --color-risk-high: var(--risk-high);
+  --color-risk-medium: var(--risk-medium);
+  --color-risk-low: var(--risk-low);
+  --color-cyan: var(--cyan);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --color-foreground: var(--foreground);
+  --color-background: var(--background);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+}
+
+:root {
+  color-scheme: dark;
+  --background: oklch(0.13 0.02 260);
+  --foreground: oklch(0.96 0.005 250);
+  --card: oklch(0.17 0.025 258);
+  --card-foreground: oklch(0.96 0.005 250);
+  --popover: oklch(0.19 0.025 258);
+  --popover-foreground: oklch(0.96 0.005 250);
+  --primary: oklch(0.8 0.13 85);
+  --primary-foreground: oklch(0.16 0.02 260);
+  --secondary: oklch(0.22 0.03 258);
+  --secondary-foreground: oklch(0.96 0.005 250);
+  --muted: oklch(0.21 0.025 258);
+  --muted-foreground: oklch(0.7 0.02 255);
+  --accent: oklch(0.24 0.035 258);
+  --accent-foreground: oklch(0.96 0.005 250);
+  --destructive: oklch(0.64 0.21 25);
+  --border: oklch(1 0 0 / 9%);
+  --input: oklch(1 0 0 / 13%);
+  --ring: oklch(0.8 0.13 85 / 60%);
+  --gold: oklch(0.8 0.13 85);
+  --gold-foreground: oklch(0.16 0.02 260);
+  --risk-critical: oklch(0.63 0.22 25);
+  --risk-high: oklch(0.72 0.17 50);
+  --risk-medium: oklch(0.83 0.15 90);
+  --risk-low: oklch(0.7 0.15 155);
+  --cyan: oklch(0.78 0.12 220);
+  --radius: 0.625rem;
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground font-sans;
+  }
+}
+
+@keyframes emblem-rise {
+  0% { opacity: 0; transform: scale(0.6) translateY(24px); filter: blur(12px) brightness(0.3); }
+  60% { opacity: 1; filter: blur(0) brightness(1.4); }
+  100% { opacity: 1; transform: scale(1) translateY(0); filter: blur(0) brightness(1); }
+}
+@keyframes light-sweep {
+  0% { transform: translateX(-120%) skewX(-20deg); }
+  100% { transform: translateX(220%) skewX(-20deg); }
+}
+@keyframes ring-spin { to { transform: rotate(360deg); } }
+@keyframes glow-pulse {
+  0%, 100% { opacity: 0.45; }
+  50% { opacity: 0.9; }
+}
+@keyframes flow-dash { to { stroke-dashoffset: -24; } }
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+.animate-emblem-rise { animation: emblem-rise 1.8s cubic-bezier(0.2, 0.8, 0.2, 1) both; }
+.animate-light-sweep { animation: light-sweep 2.8s ease-in-out 1.4s infinite; }
+.animate-ring-spin { animation: ring-spin 28s linear infinite; }
+.animate-ring-spin-reverse { animation: ring-spin 40s linear infinite reverse; }
+.animate-glow-pulse { animation: glow-pulse 3.2s ease-in-out infinite; }
+.animate-flow-dash { animation: flow-dash 0.9s linear infinite; }
+.animate-fade-up { animation: fade-up 0.8s ease-out both; }
+.animate-scanline { animation: scanline 6s linear infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-emblem-rise, .animate-light-sweep, .animate-ring-spin, .animate-ring-spin-reverse,
+  .animate-glow-pulse, .animate-flow-dash, .animate-fade-up, .animate-scanline {
+    animation: none !important;
+  }
+}
